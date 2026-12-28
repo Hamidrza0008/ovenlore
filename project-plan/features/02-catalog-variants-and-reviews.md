@@ -15,6 +15,16 @@ Covers the complete product lifecycle across Storefront & Admin:
 - **Reviews & Ratings:** Authenticated customers can submit 1–5★ reviews, which automatically recalculate `rating_avg` and `review_count` on `products`.
 - **Media Upload:** Unified `POST /api/upload` supporting local `/public/uploads` by default and Cloudinary automatically when `CLOUDINARY_URL` is configured.
 
+### Catalog & Personalization Flow
+```mermaid
+flowchart TD
+    Menu["/menu (Filters & Search)"] -->|"GET /api/products?category=&eggless=&sort="| Grid["Render ProductCard Grid"]
+    Grid -->|"Select Weight (500g / 1kg / 2kg)"| Price["Update Live Price on Card"]
+    Grid -->|"Quick-View or /product/[id]"| Detail["GET /api/products/[id]"]
+    Detail -->|"Pick Weight + Eggless + Message + Add-ons"| Cart["Dispatch Redux addToCart + Sync DB"]
+    Detail -->|"Submit Rating (userToken)"| Rev["POST /api/reviews -> Recalculate rating_avg"]
+```
+
 ---
 
 ## 2. Database Tables Involved

@@ -16,6 +16,20 @@ Ovenlore uses **two completely isolated JWT cookie sessions**:
 **Guest Browsing Rule:**  
 Storefront pages (`/`, `/menu`, `/product/[id]`, `/custom-cake`, `/gifting`) and Cart Drawer work **without login**. Authentication is only required for `/checkout`, `/orders`, `/profile`, submitting product reviews, and all `/admin/*` pages (except `/admin/login`).
 
+### Auth & Cart Sync Flow
+```mermaid
+flowchart TD
+    Guest["Guest Browses Storefront"] -->|"Adds Cakes"| Local["Redux + localStorage Cart"]
+    Local -->|"Clicks Checkout / Profile"| MW{"middleware.ts (userToken?)"}
+    MW -->|"Missing / Invalid"| Login["/login?redirect=/checkout"]
+    MW -->|"Valid"| Target["Allow /checkout or /profile"]
+    Login -->|"POST /api/auth/login or signup"| SetCookie["Set HTTP-Only userToken Cookie"]
+    SetCookie -->|"Has Guest Items?"| Sync["POST /api/cart/sync -> Merge into MySQL cart_items"]
+    SetCookie -->|"No Guest Items"| Hydrate["GET /api/cart -> Load Saved Cart"]
+    Sync --> Redirect["Redirect back to ?redirect=/checkout"]
+    Hydrate --> Redirect
+```
+
 ---
 
 ## 2. Database Tables Involved
