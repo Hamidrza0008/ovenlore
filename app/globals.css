@@ -20,6 +20,10 @@
   /* Borders */
   --color-border: #E5D6C9;
 
+  /* Fonts */
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+
   /* Radius */
   --radius-card: 16px;
   --radius-button: 999px;
