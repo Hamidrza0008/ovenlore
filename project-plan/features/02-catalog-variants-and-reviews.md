@@ -80,6 +80,8 @@ CREATE TABLE IF NOT EXISTS reviews (
 | 5 | `DELETE /api/products/[id]` | `adminToken` | Delete or soft-deactivate product | `InventoryCard` |
 | 6 | `GET / POST /api/reviews` | Public / `userToken` | Fetch reviews or post review + update product rating | `ProductReviews` |
 | 7 | `POST /api/upload` | `userToken` or `adminToken` | Upload cake/inspiration image (max 5MB) | `AdminAddProductPage`, `CustomCakePage` |
+| 8 | `GET / POST /api/wishlist` | `userToken` | Fetch saved favorites or toggle product ❤️ | `ProductDetailPage`, `ProfilePage` |
+| 9 | `POST /api/newsletter` | Public | Subscribe email in `newsletter_subscribers` | `Footer.tsx` |
 
 ### Exact Endpoint Specifications
 
@@ -156,6 +158,17 @@ CREATE TABLE IF NOT EXISTS reviews (
   - If `process.env.CLOUDINARY_URL` exists → upload to Cloudinary and return secure `https://...` URL.
   - Otherwise → save with unique timestamped filename under `public/uploads/` and return `/uploads/<filename>`.
 - **Response (`201`):** `{ success: true, data: { url } }`.
+
+#### 8) `GET /api/wishlist` & `POST /api/wishlist`
+- Calls `verifyUser()`. If `null` → `401`.
+- `GET`: Returns saved products joined with `products` for `decoded.id`.
+- `POST`: **Body:** `{ productId: number }`. Toggles row in `wishlists` (deletes if exists, inserts if not).
+- **Response (`200`):** `{ success: true, data: { saved: boolean } }`.
+
+#### 9) `POST /api/newsletter`
+- Public endpoint. **Body:** `{ email: string }` (validated email regex).
+- `INSERT IGNORE INTO newsletter_subscribers (email) VALUES (?)`.
+- **Response (`200`):** `{ success: true, message: "Subscribed to Ovenlore updates!" }`.
 
 ---
 
