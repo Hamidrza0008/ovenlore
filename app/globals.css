@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand */
+  --color-primary: #2B1714;
+  --color-secondary: #C97859;
+  --color-accent: #D5B477;
+
+  /* Backgrounds */
+  --color-background: #F7F0E8;
+  --color-surface: #FFFFFF;
+  --color-card: #E8D6C5;
+
+  /* Supporting */
+  --color-sage: #6F8B70;
+  --color-blush: #EBC9C4;
+  --color-muted: #5D514B;
+  --color-cream: #F1E4D8;
+
+  /* Borders */
+  --color-border: #E5D6C9;
+
+  /* Fonts */
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Radius */
+  --radius-card: 16px;
+  --radius-button: 999px;
+}
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-primary);
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+  --color-surface: var(--color-surface);
+  --color-card: var(--color-card);
+  --color-sage: var(--color-sage);
+  --color-blush: var(--color-blush);
+  --color-muted: var(--color-muted);
+  --color-cream: var(--color-cream);
+  --color-border: var(--color-border);
+  --font-serif: var(--font-heading), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-body), "Inter", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-primary);
+  font-family: var(--font-body), "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Shimmer skeleton utility */
+@keyframes ovenloreShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #f1e4d8 25%, #f7f0e8 50%, #f1e4d8 75%);
+  background-size: 200% 100%;
+  animation: ovenloreShimmer 1.6s infinite linear;
+}
+
+/* Print rules for Customer GST Invoice & Admin KOT */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

@@ -179,3 +179,17 @@ White-label configuration row (editable from `/admin/settings`).
 - `cod_enabled` (`BOOLEAN DEFAULT TRUE`)
 - `razorpay_enabled` (`BOOLEAN DEFAULT TRUE`)
 - `updated_at` (`TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP`)
+
+### 2.11 `wishlists`
+Saved favorite products per customer (for Product Detail ❤️ button & `/profile` Saved Favorites).
+- `id` (`INT AUTO_INCREMENT PRIMARY KEY`)
+- `user_id` (`INT NOT NULL`, FK → `users.id ON DELETE CASCADE`)
+- `product_id` (`INT NOT NULL`, FK → `products.id ON DELETE CASCADE`)
+- `created_at` (`TIMESTAMP DEFAULT CURRENT_TIMESTAMP`)
+- `UNIQUE KEY unique_user_product (user_id, product_id)`
+
+### 2.12 `newsletter_subscribers`
+Email subscribers from the Storefront Footer newsletter signup.
+- `id` (`INT AUTO_INCREMENT PRIMARY KEY`)
+- `email` (`VARCHAR(160) NOT NULL UNIQUE`)
+- `created_at` (`TIMESTAMP DEFAULT CURRENT_TIMESTAMP`)
