@@ -11,7 +11,7 @@
 | # | Module | Spec File | Status | Core Scope |
 | :---: | :--- | :--- | :---: | :--- |
 | **01** | **Auth, Middleware & Security** | [01-auth-and-security.md](./01-auth-and-security.md) | `LOCKED` | Customer/Admin JWT, Edge Middleware, Saved Addresses, Post-Login Cart Sync |
-| **02** | **Catalog, Variants, Search & Reviews** | `02-catalog-variants-and-reviews.md` | `Pending` | Menu Filters, Weight Pricing, Eggless, Quick-View, Reviews, Image Upload |
+| **02** | **Catalog, Variants, Search & Reviews** | [02-catalog-variants-and-reviews.md](./02-catalog-variants-and-reviews.md) | `LOCKED` | Menu Filters, Weight Pricing, Eggless, Quick-View, Reviews, Image Upload |
 | **03** | **Cart, Delivery Slots, Coupons & Payments** | `03-cart-checkout-and-payments.md` | `Pending` | Cart Drawer, DB Cart Sync, Slots, Coupons, Razorpay + COD, Stock Deduction |
 | **04** | **Order Lifecycle, Tracking, KOT & Invoice** | `04-orders-tracking-kot-and-invoice.md` | `Pending` | 6-Stage Pipeline, Live Stepper, Cancel/Reorder, GST Invoice, Admin KOT |
 | **05** | **Custom Cake Studio & Quote Flow** | `05-custom-cake-studio.md` | `Pending` | 4-Step Bespoke Builder, Photo Upload, Admin Quote & Approval |
