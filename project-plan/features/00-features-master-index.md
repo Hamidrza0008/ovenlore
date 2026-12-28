@@ -15,7 +15,7 @@
 | **03** | **Cart, Delivery Slots, Coupons & Payments** | [03-cart-checkout-and-payments.md](./03-cart-checkout-and-payments.md) | `LOCKED` | Cart Drawer, DB Cart Sync, Slots, Coupons, Razorpay + COD, Stock Deduction |
 | **04** | **Order Lifecycle, Tracking, KOT & Invoice** | [04-orders-tracking-kot-and-invoice.md](./04-orders-tracking-kot-and-invoice.md) | `LOCKED` | 6-Stage Pipeline, Live Stepper, Cancel/Reorder, GST Invoice, Admin KOT |
 | **05** | **Custom Cake Studio & Quote Flow** | [05-custom-cake-studio.md](./05-custom-cake-studio.md) | `LOCKED` | 4-Step Bespoke Builder, Photo Upload, Admin Quote & Approval |
-| **06** | **Admin Command Center & White-Label** | `06-admin-command-center-and-whitelabel.md` | `Pending` | KPIs, Recharts, Inventory `+/-`, CRM, Coupons, CSV Export, Store Settings |
+| **06** | **Admin Command Center & White-Label** | [06-admin-command-center-and-whitelabel.md](./06-admin-command-center-and-whitelabel.md) | `LOCKED` | KPIs, Recharts, Inventory `+/-`, CRM, Coupons, CSV Export, Store Settings |
 
 ---
 
