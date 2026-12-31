@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Star, Plus, Check } from "lucide-react";
+import { Star, Plus, Check, Eye } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useDispatch } from "react-redux";
 import toast from "react-hot-toast";
 import { addToCart } from "@/redux/slices/cartSlice";
@@ -27,6 +28,7 @@ export default function ProductCard({
 
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [justAdded, setJustAdded] = useState(false);
+  const [burstKey, setBurstKey] = useState(0);
 
   const activeVariant = variants[selectedIdx] || variants[0];
 
@@ -47,13 +49,18 @@ export default function ProductCard({
         quantity: 1,
       })
     );
+    setBurstKey((k) => k + 1);
     setJustAdded(true);
     toast.success(`${product.name} (${activeVariant.weight}) added to bag`);
     setTimeout(() => setJustAdded(false), 1200);
   };
 
   return (
-    <div className="group bg-[#FFFFFF] rounded-2xl border border-[#E5D6C9] p-3.5 flex flex-col justify-between transition-all duration-300 hover:shadow-[0_12px_30px_-10px_rgba(43,23,20,0.12)]">
+    <motion.div
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.25, ease: "easeOut" }}
+      className="group bg-[#FFFFFF] rounded-2xl border border-[#E5D6C9] p-3.5 flex flex-col justify-between transition-shadow duration-300 hover:shadow-[0_16px_34px_-12px_rgba(43,23,20,0.14)]"
+    >
       <div>
         {/* Image Frame */}
         <div
@@ -63,8 +70,16 @@ export default function ProductCard({
           <SafeImage
             src={product.image}
             alt={product.name}
-            className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
           />
+
+          {/* Quick View hover pill (Desktop) */}
+          <div className="hidden sm:flex absolute inset-x-0 bottom-2.5 justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-250 pointer-events-none">
+            <span className="px-3 py-1 rounded-full bg-[#2B1714]/85 backdrop-blur-xs text-[#F7F0E8] text-[11px] font-medium flex items-center gap-1.5 shadow-sm">
+              <Eye size={12} />
+              <span>Quick View</span>
+            </span>
+          </div>
 
           {showEgglessBadge && product.is_eggless_available && (
             <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#FFFFFF]/90 backdrop-blur-xs text-[#6F8B70] text-[11px] font-medium border border-[#E5D6C9]">
@@ -85,18 +100,19 @@ export default function ProductCard({
         {/* Weight Selector Pills */}
         <div className="flex flex-wrap gap-1.5 mb-2">
           {variants.slice(0, 3).map((v, idx) => (
-            <button
+            <motion.button
               key={v.weight}
               type="button"
+              whileTap={{ scale: 0.92 }}
               onClick={() => setSelectedIdx(idx)}
               className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
                 idx === selectedIdx
-                  ? "bg-[#C97859] text-white"
+                  ? "bg-[#C97859] text-white shadow-xs"
                   : "bg-[#F1E4D8] text-[#5D514B] hover:bg-[#E8D6C5]"
               }`}
             >
               {v.weight}
-            </button>
+            </motion.button>
           ))}
         </div>
 
@@ -109,34 +125,66 @@ export default function ProductCard({
         </Link>
       </div>
 
-      {/* Price + Add to Cart */}
+      {/* Price + Add to Cart with Click After-Effect */}
       <div className="pt-3 mt-2 flex items-center justify-between gap-2">
-        <span className="font-bold text-base sm:text-lg text-[#2B1714] tabular-nums">
-          {formatINR(activeVariant.price)}
-        </span>
+        <AnimatePresence mode="wait">
+          <motion.span
+            key={activeVariant.price}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.16 }}
+            className="font-bold text-base sm:text-lg text-[#2B1714] tabular-nums"
+          >
+            {formatINR(activeVariant.price)}
+          </motion.span>
+        </AnimatePresence>
 
-        <button
+        <motion.button
           type="button"
+          whileTap={{ scale: 0.93 }}
           onClick={handleAdd}
-          className={`px-3.5 py-2 rounded-full text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer active:scale-95 ${
+          className={`relative px-3.5 py-2 rounded-full text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
             justAdded
               ? "bg-[#6F8B70] text-white"
               : "bg-[#C97859] hover:bg-[#b56648] text-white"
           }`}
         >
-          {justAdded ? (
-            <>
-              <Check size={14} strokeWidth={2} />
-              <span>Added</span>
-            </>
-          ) : (
-            <>
-              <Plus size={14} strokeWidth={2} />
-              <span>Add to Cart</span>
-            </>
+          {burstKey > 0 && (
+            <span
+              key={burstKey}
+              className="absolute inset-0 rounded-full border-2 border-[#6F8B70] animate-tap-ring pointer-events-none"
+            />
           )}
-        </button>
+          <AnimatePresence mode="wait">
+            {justAdded ? (
+              <motion.span
+                key="added"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.15 }}
+                className="flex items-center gap-1.5"
+              >
+                <Check size={14} strokeWidth={2.2} />
+                <span>Added</span>
+              </motion.span>
+            ) : (
+              <motion.span
+                key="add"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.15 }}
+                className="flex items-center gap-1.5"
+              >
+                <Plus size={14} strokeWidth={2} />
+                <span>Add to Cart</span>
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </motion.button>
       </div>
-    </div>
+    </motion.div>
   );
 }
