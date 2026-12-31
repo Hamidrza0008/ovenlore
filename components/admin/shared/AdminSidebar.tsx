@@ -20,6 +20,7 @@ import {
   LogOut,
 } from "lucide-react";
 import toast from "react-hot-toast";
+import { motion, AnimatePresence } from "framer-motion";
 import { useStoreSettings } from "@/components/providers/StoreSettingsProvider";
 
 const ADMIN_NAV = [
@@ -86,19 +87,26 @@ export default function AdminSidebar() {
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition-colors ${
+              className={`relative flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition-colors ${
                 active
-                  ? "bg-[#C97859] text-white font-semibold shadow-xs"
+                  ? "text-white font-semibold"
                   : "text-[#F7F0E8]/75 hover:text-white hover:bg-white/5"
               }`}
             >
-              <span className="flex items-center gap-3">
+              {active && (
+                <motion.span
+                  layoutId="admin-sidebar-active"
+                  transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                  className="absolute inset-0 rounded-xl bg-[#C97859] -z-0 shadow-xs"
+                />
+              )}
+              <span className="relative z-10 flex items-center gap-3">
                 <Icon size={16} strokeWidth={1.75} />
                 <span>{item.label}</span>
               </span>
               {item.badge !== undefined && (
                 <span
-                  className={`min-w-[20px] h-5 px-1.5 rounded-full text-[10px] font-bold flex items-center justify-center ${
+                  className={`relative z-10 min-w-[20px] h-5 px-1.5 rounded-full text-[10px] font-bold flex items-center justify-center ${
                     active
                       ? "bg-white text-[#C97859]"
                       : "bg-[#C97859] text-white"
@@ -176,25 +184,36 @@ export default function AdminSidebar() {
       </header>
 
       {/* Mobile Collapsible Drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex no-print">
-          <div
-            onClick={() => setMobileOpen(false)}
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
-          />
-          <div className="relative z-10 flex h-full">
-            {sidebarContent}
-            <button
-              type="button"
+      <AnimatePresence>
+        {mobileOpen && (
+          <div className="fixed inset-0 z-50 lg:hidden flex no-print">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
               onClick={() => setMobileOpen(false)}
-              aria-label="Close admin menu"
-              className="m-3 w-9 h-9 rounded-full bg-white text-[#2B1714] flex items-center justify-center shadow-md cursor-pointer"
+              className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+            />
+            <motion.div
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ type: "spring", damping: 28, stiffness: 300 }}
+              className="relative z-10 flex h-full"
             >
-              <X size={18} />
-            </button>
+              {sidebarContent}
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close admin menu"
+                className="m-3 w-9 h-9 rounded-full bg-white text-[#2B1714] flex items-center justify-center shadow-md cursor-pointer btn-tactile"
+              >
+                <X size={18} />
+              </button>
+            </motion.div>
           </div>
-        </div>
-      )}
+        )}
+      </AnimatePresence>
     </>
   );
 }

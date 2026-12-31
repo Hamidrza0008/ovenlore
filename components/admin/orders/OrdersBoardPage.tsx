@@ -10,6 +10,7 @@ import {
   PackageCheck,
 } from "lucide-react";
 import toast from "react-hot-toast";
+import { motion } from "framer-motion";
 import {
   MOCK_ADMIN_ORDERS,
   type AdminOrder,
@@ -149,13 +150,22 @@ export default function OrdersBoardPage() {
               key={tab}
               type="button"
               onClick={() => setActiveTab(tab)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors ${
+              className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors ${
                 active
-                  ? "bg-[#2B1714] text-white"
+                  ? "text-white"
                   : "text-[#5D514B] hover:bg-[#F7F0E8] hover:text-[#2B1714]"
               }`}
             >
-              {tab} ({counts[tab] ?? 0})
+              {active && (
+                <motion.span
+                  layoutId="admin-order-tab-pill"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  className="absolute inset-0 rounded-full bg-[#2B1714] z-0"
+                />
+              )}
+              <span className="relative z-10">
+                {tab} ({counts[tab] ?? 0})
+              </span>
             </button>
           );
         })}
