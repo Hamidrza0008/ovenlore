@@ -11,6 +11,7 @@ import {
   ChefHat,
   Check,
 } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useDispatch } from "react-redux";
 import toast from "react-hot-toast";
 import {
@@ -136,18 +137,30 @@ export default function ProductDetailPage({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
         {/* Left Gallery */}
         <div className="space-y-3.5">
-          <div className="aspect-[4/3] sm:aspect-square rounded-2xl bg-[#F1E4D8] border border-[#E5D6C9] overflow-hidden">
-            <SafeImage
-              src={gallery[activeThumb] || product.image}
-              alt={product.name}
-            />
+          <div className="relative aspect-[4/3] sm:aspect-square rounded-2xl bg-[#F1E4D8] border border-[#E5D6C9] overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeThumb}
+                initial={{ opacity: 0.5, scale: 0.99 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0.5 }}
+                transition={{ duration: 0.2 }}
+                className="w-full h-full"
+              >
+                <SafeImage
+                  src={gallery[activeThumb] || product.image}
+                  alt={product.name}
+                />
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           <div className="grid grid-cols-4 gap-3">
             {gallery.slice(0, 4).map((img, idx) => (
-              <button
+              <motion.button
                 key={idx}
                 type="button"
+                whileTap={{ scale: 0.94 }}
                 onClick={() => setActiveThumb(idx)}
                 className={`aspect-square rounded-xl bg-[#F1E4D8] overflow-hidden border-2 transition-all cursor-pointer ${
                   activeThumb === idx
@@ -156,7 +169,7 @@ export default function ProductDetailPage({
                 }`}
               >
                 <SafeImage src={img} alt={`${product.name} view ${idx + 1}`} />
-              </button>
+              </motion.button>
             ))}
           </div>
         </div>
@@ -311,16 +324,20 @@ export default function ProductDetailPage({
               </button>
             </div>
 
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.95 }}
               onClick={handleAddToCart}
               className="flex-1 min-w-[200px] py-3 px-6 rounded-full bg-[#2B1714] hover:bg-[#3f231e] text-white text-sm font-medium transition-colors cursor-pointer"
             >
               Add to Cart — {formatINR(unitTotal * quantity)}
-            </button>
+            </motion.button>
 
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.85 }}
+              animate={wishlisted ? { scale: [1, 1.2, 1] } : {}}
+              transition={{ duration: 0.25 }}
               onClick={() => {
                 setWishlisted((w) => !w);
                 toast.success(
@@ -335,7 +352,7 @@ export default function ProductDetailPage({
               }`}
             >
               <Heart size={18} className={wishlisted ? "fill-[#C97859]" : ""} />
-            </button>
+            </motion.button>
           </div>
 
           {/* Trust Micro-Line */}

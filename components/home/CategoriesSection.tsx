@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
 import SafeImage from "@/components/shared/SafeImage";
 
 const CATEGORIES = [
@@ -30,8 +31,8 @@ const CATEGORIES = [
 
 export default function CategoriesSection() {
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-14 sm:pb-18">
-      <div className="mb-8">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-12 sm:pb-18">
+      <div className="mb-7 sm:mb-8">
         <h2 className="font-serif font-bold text-2xl sm:text-3xl text-[#2B1714]">
           Curated Categories
         </h2>
@@ -41,29 +42,38 @@ export default function CategoriesSection() {
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-        {CATEGORIES.map((cat) => (
-          <Link
+        {CATEGORIES.map((cat, idx) => (
+          <motion.div
             key={cat.title}
-            href={cat.href}
-            className="group bg-white rounded-2xl border border-[#E5D6C9] p-3 transition-all duration-300 hover:shadow-[0_12px_30px_-10px_rgba(43,23,20,0.12)]"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.35, delay: idx * 0.05 }}
+            whileHover={{ y: -3 }}
+            whileTap={{ scale: 0.98 }}
           >
-            <div className="aspect-[4/3] rounded-xl bg-[#F1E4D8] overflow-hidden mb-3">
-              <SafeImage
-                src={cat.image}
-                alt={cat.title}
-                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
-              />
-            </div>
-            <div className="flex items-center justify-between px-1 py-0.5">
-              <span className="font-semibold text-xs sm:text-sm text-[#2B1714]">
-                {cat.title}
-              </span>
-              <ArrowRight
-                size={15}
-                className="text-[#5D514B] group-hover:text-[#C97859] group-hover:translate-x-0.5 transition-all"
-              />
-            </div>
-          </Link>
+            <Link
+              href={cat.href}
+              className="group block bg-white rounded-2xl border border-[#E5D6C9] p-3 transition-shadow duration-300 hover:shadow-[0_14px_30px_-10px_rgba(43,23,20,0.12)]"
+            >
+              <div className="aspect-[4/3] rounded-xl bg-[#F1E4D8] overflow-hidden mb-3">
+                <SafeImage
+                  src={cat.image}
+                  alt={cat.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.06]"
+                />
+              </div>
+              <div className="flex items-center justify-between px-1 py-0.5">
+                <span className="font-semibold text-xs sm:text-sm text-[#2B1714]">
+                  {cat.title}
+                </span>
+                <ArrowRight
+                  size={15}
+                  className="text-[#5D514B] group-hover:text-[#C97859] group-hover:translate-x-1 transition-all"
+                />
+              </div>
+            </Link>
+          </motion.div>
         ))}
       </div>
     </section>
