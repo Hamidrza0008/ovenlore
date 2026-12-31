@@ -83,13 +83,13 @@ export default function CartDrawer() {
             className="fixed inset-0 bg-[#2B1714]/45 backdrop-blur-xs"
           />
 
-          {/* Drawer (Bottom sheet on mobile, right panel on desktop) */}
+          {/* Drawer (Bottom sheet feel on mobile, right slide on desktop) */}
           <motion.aside
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
+            initial={{ opacity: 0, y: 40, x: 0 }}
+            animate={{ opacity: 1, y: 0, x: 0 }}
+            exit={{ opacity: 0, y: 40, x: 0 }}
             transition={{ type: "spring", damping: 30, stiffness: 320 }}
-            className="relative z-10 w-full md:w-[440px] max-h-[90vh] md:max-h-full bg-[#F7F0E8] rounded-t-2xl md:rounded-none flex flex-col shadow-2xl border-l border-[#E5D6C9]"
+            className="relative z-10 w-full md:w-[440px] max-h-[88vh] md:max-h-full bg-[#F7F0E8] rounded-t-2xl md:rounded-none flex flex-col shadow-2xl border-t md:border-t-0 md:border-l border-[#E5D6C9]"
           >
             {/* Header */}
             <div className="px-5 py-4 border-b border-[#E5D6C9] flex items-center justify-between bg-[#F7F0E8]">
